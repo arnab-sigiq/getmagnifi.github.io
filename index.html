@@ -55,6 +55,7 @@
   .kicker{font-style:italic;color:var(--orange);font-size:27px;}
   .lede{font-style:italic;font-size:22px;line-height:1.3;}
   .hero-body{font-size:19px;line-height:1.5;color:#1a1a1a;text-align:justify;}
+  .hero-text p{text-shadow:0 0 8px #fff,0 0 8px #fff,0 0 4px #fff,0 0 4px #fff;}
 
   /* Pills */
   .pill{font-family:var(--pixel);font-size:20px;border-radius:100px;
@@ -78,16 +79,16 @@
   .features__sticky{position:sticky;top:0;height:100vh;overflow:hidden;
     display:flex;align-items:center;
     border-top:1px solid var(--rule-strong);border-bottom:1px solid var(--rule-strong);}
-  .features__track{display:flex;gap:34px;padding:0 8vw;will-change:transform;align-items:stretch;}
+  .features__track{display:flex;gap:40px;padding:0 10vw;will-change:transform;align-items:stretch;}
   .feat-intro{flex:0 0 auto;align-self:center;width:300px;padding-right:10px;}
   .feat-intro h2{font-family:var(--serif);font-size:40px;line-height:1.1;}
   .feat-intro h2 em{color:var(--orange);font-style:italic;}
   .feat-intro p{font-family:var(--ui);font-weight:300;font-size:15px;color:#555;margin-top:14px;}
-  .card{flex:0 0 clamp(330px,40vw,520px);border:1px solid var(--orange);
-    background:#fff;display:flex;flex-direction:column;overflow:hidden;height:min(74vh,660px);}
+  .card{flex:0 0 clamp(340px,40vw,700px);border:1px solid var(--orange);
+    background:#fff;display:flex;flex-direction:column;overflow:hidden;height:min(76vh,680px);}
   .card .media{flex:1 1 auto;display:flex;align-items:center;justify-content:center;
     background:#fff;border-bottom:1px solid var(--rule);overflow:hidden;min-height:0;}
-  .card .media img{max-width:88%;max-height:88%;object-fit:contain;display:block;}
+  .card .media img{width:100%;height:100%;object-fit:cover;object-position:center;display:block;}
   .card-body{padding:22px 30px 30px;display:flex;flex-direction:column;gap:12px;flex:0 0 auto;}
   .card-title{color:var(--orange);font-size:28px;line-height:1.12;}
   .card-text{font-size:18px;line-height:1.45;color:#1a1a1a;}
