@@ -1,61 +1,49 @@
-# SuperHyre — landing page
+# SuperHyre — website
 
-A static, responsive landing page built from the `superhyre` Figma design (orange variant).
-No build step, no dependencies. Just HTML + CSS, fonts loaded from Google Fonts.
+A static, responsive two-page site built from the `superhyre` Figma design (orange variant).
+No build step, no dependencies — just HTML, CSS, and a little vanilla JS. Fonts load from Google Fonts.
+
+## Pages
+
+- `index.html` — home: SUPERHYRE hero (Creation-of-Adam hands), then a **pinned
+  horizontal-scroll** feature section. As you scroll down, the section locks in place and the
+  three cards (Vetting / Speed / People) move sideways; once you reach the end, vertical
+  scrolling resumes. On phones the pin is disabled and the cards stack.
+- `talent.html` — "we talent engineer": the article content plus a testimonial carousel
+  (Steve Jobs / Paul Graham) with arrows and dots.
+
+The two pages link to each other through the header, the hero buttons, and the footer.
 
 ## Files
 
 ```
 superhyre/
-├── index.html      # the whole page
-├── .nojekyll       # tells GitHub Pages to serve files as-is
+├── index.html
+├── talent.html
+├── .nojekyll
 ├── README.md
-└── assets/         # drop the 4 design images here (see below)
+└── assets/
+    ├── hero-hands.png      # hands behind the SUPERHYRE wordmark
+    ├── card-vetting.png    # "Vetting that goes past the resume"
+    ├── card-speed.png      # "Speed that doesn't cut corners"
+    └── card-people.png     # "The people are already here"
 ```
 
-## Images
-
-The page ships complete — `assets/` already contains engraving-style artwork generated
-to match the design's monochrome aesthetic, so nothing is missing or broken.
-
-If you'd rather use the **exact artwork from the Figma file**, export these frames as PNG
-and overwrite the files in `assets/` with these names (the page picks them up automatically):
-
-| File name                | Figma element                          |
-|--------------------------|----------------------------------------|
-| `assets/hero-hands.png`  | the engraving hands behind the wordmark |
-| `assets/card-matching.png` | "Matching that doesn't guess" image   |
-| `assets/card-vetting.png`  | "Vetting that goes past the resume" image |
-| `assets/card-speed.png`    | "Speed that doesn't cut corners" image |
-| `assets/card-people.png`   | "The people are already here" image    |
-
-To export from Figma: select the image layer → right panel → Export → PNG → Export.
-Once a file is present, it replaces the placeholder texture automatically.
+Images are your Figma exports. To refresh any of them, re-export from Figma and overwrite the
+file with the same name — the pages pick it up automatically.
 
 ## Deploy to GitHub Pages
 
-### Option A — quickest (web UI)
-1. Create a new repository on GitHub (e.g. `superhyre`).
-2. Upload the contents of this folder (`index.html`, `.nojekyll`, `assets/`) to the repo
-   root — drag-and-drop works via **Add file → Upload files**.
-3. Go to **Settings → Pages**.
-4. Under **Build and deployment**, set **Source: Deploy from a branch**, branch **main**,
-   folder **/ (root)**. Save.
-5. Wait ~1 minute. Your site is live at `https://<your-username>.github.io/superhyre/`.
+A git repo is already initialized here (branch `main`). To publish:
 
-### Option B — command line
-Run these from inside this `superhyre/` folder (replace `<your-username>`):
+1. Create an empty repo named **superhyre** on github.com (no README).
+2. From this folder:
+   ```bash
+   cd ~/Desktop/superhyre
+   git remote add origin https://github.com/<your-username>/superhyre.git
+   git push -u origin main
+   ```
+3. On GitHub: **Settings → Pages → Source: Deploy from a branch → `main` / `/ (root)` → Save.**
 
-```bash
-git init
-git add .
-git commit -m "SuperHyre landing page"
-git branch -M main
-git remote add origin https://github.com/<your-username>/superhyre.git
-git push -u origin main
-```
-
-Then enable Pages as in Option A, steps 3–5.
-
-> Pushing to GitHub requires your own login, so that final `git push` has to be run by you.
-> Everything up to it is ready to go.
+Live at `https://<your-username>.github.io/superhyre/` in about a minute.
+The final `git push` needs your GitHub login, so run it yourself.

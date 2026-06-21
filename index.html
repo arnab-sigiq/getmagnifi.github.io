@@ -10,10 +10,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Fanwood+Text:ital@0;1&family=IBM+Plex+Sans:wght@300;400;500&family=Pixelify+Sans:wght@400;500&display=swap" rel="stylesheet" />
 <style>
   :root{
-    --orange:#f15a24;
-    --black:#0a0a0a;
-    --rule:#d8d8d8;
-    --rule-strong:#959595;
+    --orange:#f15a24;--black:#0a0a0a;--rule:#d8d8d8;--rule-strong:#959595;
     --content:1240px;
     --wm:'Archivo Black','Arial Black',Helvetica,sans-serif;
     --serif:'Fanwood Text',Georgia,serif;
@@ -21,10 +18,13 @@
     --ui:'IBM Plex Sans',system-ui,sans-serif;
   }
   *{box-sizing:border-box;margin:0;padding:0;}
-  html{scroll-behavior:smooth;}
+  html{scroll-behavior:smooth;overflow-x:hidden;}
   body{background:#fff;color:var(--black);font-family:var(--serif);
-    -webkit-font-smoothing:antialiased;line-height:1.45;overflow-x:hidden;}
-  .page{max-width:var(--content);margin:0 auto;position:relative;}
+    -webkit-font-smoothing:antialiased;line-height:1.45;}
+  .page{max-width:var(--content);margin:0 auto;position:relative;
+    border-left:1px solid var(--rule-strong);border-right:1px solid var(--rule-strong);}
+  @media(max-width:1280px){.page{border:none;}}
+  a{color:inherit;}
 
   /* Top bar */
   .topbar{display:flex;align-items:stretch;justify-content:space-between;
@@ -37,95 +37,109 @@
   .get-started:hover{filter:brightness(1.08);}
 
   /* Hero */
-  .hero{padding:30px 24px 64px;}
-  .wordmark{font-family:var(--wm);text-align:center;line-height:.88;
-    font-size:clamp(58px,12.2vw,164px);letter-spacing:-.02em;}
+  .hero{position:relative;padding:24px 24px 56px;overflow:hidden;}
+  .wordmark{font-family:var(--wm);line-height:.86;letter-spacing:-.02em;
+    font-size:clamp(60px,12.6vw,172px);padding-left:2vw;}
   .wordmark .hyre{color:var(--orange);}
-  .hero-row{display:grid;grid-template-columns:1.05fr .95fr;gap:54px;
-    align-items:center;margin-top:30px;}
-  .hero-media{position:relative;height:470px;overflow:hidden;
-    border:1px solid var(--rule);}
-  .hero-media .media{position:absolute;inset:0;}
-  .hero-media .start{position:absolute;left:26px;top:26px;}
-  .hero-text{display:flex;flex-direction:column;gap:20px;max-width:430px;}
-  .kicker{font-style:italic;color:var(--orange);font-size:30px;}
-  .lede{font-style:italic;font-size:25px;line-height:1.3;}
-  .hero-body{font-size:21px;line-height:1.55;color:#222;}
+  .hero-stage{position:relative;margin-top:-2.2vw;min-height:560px;}
+  .hands{position:absolute;inset:0;width:100%;height:100%;
+    object-fit:contain;object-position:center;pointer-events:none;z-index:0;}
+  .hero-overlay{position:relative;z-index:2;display:grid;
+    grid-template-columns:1fr minmax(300px,400px) 1fr;align-items:center;
+    min-height:560px;gap:20px;}
+  .hero-cell-l{display:flex;justify-content:flex-start;padding-left:1vw;}
+  .hero-cell-r{display:flex;justify-content:flex-end;align-items:flex-start;
+    padding-top:120px;}
+  .hero-text{display:flex;flex-direction:column;gap:16px;text-align:center;
+    padding:18px 10px;}
+  .kicker{font-style:italic;color:var(--orange);font-size:27px;}
+  .lede{font-style:italic;font-size:22px;line-height:1.3;}
+  .hero-body{font-size:19px;line-height:1.5;color:#1a1a1a;text-align:justify;}
 
   /* Pills */
-  .pill{font-family:var(--pixel);font-size:21px;border-radius:100px;
-    padding:15px 0;width:220px;text-align:center;cursor:pointer;
-    text-decoration:none;display:inline-block;transition:.15s;}
+  .pill{font-family:var(--pixel);font-size:20px;border-radius:100px;
+    padding:15px 0;width:210px;text-align:center;text-decoration:none;
+    display:inline-block;transition:.15s;cursor:pointer;}
   .pill-solid{background:var(--orange);color:#fff;border:1px solid var(--orange);
-    box-shadow:0 6px 18px rgba(241,90,36,.28);}
+    box-shadow:0 8px 22px rgba(241,90,36,.30);}
   .pill-solid:hover{filter:brightness(1.08);}
   .pill-outline{background:#fff;color:var(--black);border:1px solid var(--orange);}
   .pill-outline:hover{background:#fff7f3;}
 
-  /* Cards */
-  .cards-wrap{border-top:1px solid var(--rule-strong);
-    border-bottom:1px solid var(--rule-strong);padding:40px 24px;}
-  .cards{display:grid;grid-template-columns:repeat(4,1fr);gap:26px;}
-  .card{border:1px solid var(--orange);background:#fff;display:flex;
-    flex-direction:column;overflow:hidden;}
-  .card .media{height:236px;flex:0 0 236px;border-bottom:1px solid var(--rule);}
-  .card-body{padding:24px 26px 30px;display:flex;flex-direction:column;gap:14px;}
-  .card-title{color:var(--orange);font-size:27px;line-height:1.12;}
-  .card-text{font-size:18px;line-height:1.5;color:#222;}
+  /* decorative orange ticks */
+  .tick{position:absolute;width:11px;height:11px;background:var(--orange);z-index:1;}
+  .tick.a{left:10px;top:46%;width:6px;height:120px;}
+  .tick.b{right:14px;top:42%;width:6px;height:90px;}
+  .tick.c{left:18px;bottom:60px;}
+  .tick.d{right:18px;bottom:80px;border:2px solid var(--orange);background:transparent;}
 
-  /* Engraving media (image with subtle fallback texture) */
-  .media{background:#f3f3f3;position:relative;overflow:hidden;}
-  .media img{width:100%;height:100%;object-fit:cover;display:block;
-    position:relative;z-index:1;}
+  /* Features — pinned horizontal scroll */
+  .features{position:relative;width:100vw;margin-left:calc(50% - 50vw);background:#fff;}
+  .features__sticky{position:sticky;top:0;height:100vh;overflow:hidden;
+    display:flex;align-items:center;
+    border-top:1px solid var(--rule-strong);border-bottom:1px solid var(--rule-strong);}
+  .features__track{display:flex;gap:34px;padding:0 8vw;will-change:transform;align-items:stretch;}
+  .feat-intro{flex:0 0 auto;align-self:center;width:300px;padding-right:10px;}
+  .feat-intro h2{font-family:var(--serif);font-size:40px;line-height:1.1;}
+  .feat-intro h2 em{color:var(--orange);font-style:italic;}
+  .feat-intro p{font-family:var(--ui);font-weight:300;font-size:15px;color:#555;margin-top:14px;}
+  .card{flex:0 0 clamp(330px,40vw,520px);border:1px solid var(--orange);
+    background:#fff;display:flex;flex-direction:column;overflow:hidden;height:min(74vh,660px);}
+  .card .media{flex:1 1 auto;display:flex;align-items:center;justify-content:center;
+    background:#fff;border-bottom:1px solid var(--rule);overflow:hidden;min-height:0;}
+  .card .media img{max-width:88%;max-height:88%;object-fit:contain;display:block;}
+  .card-body{padding:22px 30px 30px;display:flex;flex-direction:column;gap:12px;flex:0 0 auto;}
+  .card-title{color:var(--orange);font-size:28px;line-height:1.12;}
+  .card-text{font-size:18px;line-height:1.45;color:#1a1a1a;}
+  .scroll-hint{position:absolute;bottom:22px;left:50%;transform:translateX(-50%);
+    font-family:var(--ui);font-size:13px;letter-spacing:.14em;color:#999;
+    text-transform:uppercase;display:flex;gap:10px;align-items:center;}
+  .scroll-hint span{color:var(--orange);}
 
   /* Footer */
   footer{padding:60px 24px 26px;position:relative;}
-  .footer-cols{display:grid;grid-template-columns:46px repeat(4,1fr);
-    gap:24px 36px;max-width:980px;}
-  .socials{display:flex;flex-direction:column;gap:26px;
-    border-right:1px solid var(--rule-strong);padding-right:6px;}
+  .footer-cols{display:grid;grid-template-columns:46px repeat(4,1fr);gap:24px 36px;max-width:980px;}
+  .socials{display:flex;flex-direction:column;gap:26px;border-right:1px solid var(--rule-strong);padding-right:6px;}
   .socials a{color:var(--black);display:block;transition:color .15s;}
   .socials a:hover{color:var(--orange);}
   .socials svg{width:23px;height:23px;}
   .col h4{font-family:var(--ui);font-weight:500;font-size:15px;margin-bottom:14px;}
   .col ul{list-style:none;}
   .col li{margin-bottom:9px;}
-  .col a{font-family:var(--ui);font-weight:300;font-size:15px;color:#222;
-    text-decoration:none;}
+  .col a{font-family:var(--ui);font-weight:300;font-size:15px;color:#222;text-decoration:none;}
   .col a:hover{color:var(--orange);text-decoration:underline;}
-
-  .stair{position:absolute;right:24px;bottom:66px;display:flex;
-    flex-direction:column;align-items:flex-end;}
+  .stair{position:absolute;right:24px;bottom:64px;display:flex;flex-direction:column;align-items:flex-end;}
   .row-stairs{display:flex;}
   .sq{width:44px;height:44px;background:var(--orange);}
   .cta{font-family:var(--pixel);font-size:21px;color:#fff;background:var(--orange);
-    text-decoration:none;height:44px;padding:0 22px;display:flex;align-items:center;
-    gap:10px;transition:filter .15s;}
+    text-decoration:none;height:44px;padding:0 22px;display:flex;align-items:center;gap:10px;transition:filter .15s;}
   .cta:hover{filter:brightness(1.08);}
   .cta .arrow{font-family:var(--ui);font-size:17px;}
-
   .copyright{font-family:var(--ui);font-weight:500;font-size:14px;color:#444;
     border-top:1px solid var(--rule);margin-top:46px;padding-top:18px;}
 
   /* Responsive */
-  @media(max-width:1040px){
-    .cards{grid-template-columns:repeat(2,1fr);}
-  }
   @media(max-width:860px){
-    .hero-row{grid-template-columns:1fr;gap:30px;}
-    .hero-media{height:300px;}
-    .hero-text{max-width:none;}
-    .stair{position:static;align-items:flex-start;margin-top:44px;}
+    .hero-stage{min-height:auto;}
+    .hands{position:relative;height:230px;object-fit:contain;margin-bottom:10px;}
+    .hero-overlay{position:static;grid-template-columns:1fr;min-height:auto;gap:26px;}
+    .hero-cell-l,.hero-cell-r{justify-content:center;padding:0;}
+    .hero-text{text-align:left;}
+    .tick{display:none;}
+    .features{width:auto;margin-left:0;}
+    .features__sticky{position:static;height:auto;display:block;padding:30px 0;}
+    .features__track{flex-direction:column;padding:0 20px;gap:24px;transform:none!important;}
+    .feat-intro{width:auto;}
+    .card{flex-basis:auto;width:100%;height:auto;}
+    .card .media{height:240px;flex:0 0 240px;}
+    .scroll-hint{display:none;}
   }
   @media(max-width:600px){
-    .topbar{height:70px;}
-    .get-started{font-size:18px;padding:0 22px;}
-    .cards{grid-template-columns:1fr;}
-    .card .media{height:220px;flex-basis:220px;}
+    .topbar{height:70px;}.get-started{font-size:18px;padding:0 22px;}
     .footer-cols{grid-template-columns:1fr 1fr;}
-    .socials{flex-direction:row;border-right:none;border-bottom:1px solid var(--rule-strong);
-      padding-bottom:14px;grid-column:1/-1;}
+    .socials{flex-direction:row;border-right:none;border-bottom:1px solid var(--rule-strong);padding-bottom:14px;grid-column:1/-1;}
     .pill{width:100%;}
+    .stair{position:static;align-items:flex-start;margin-top:40px;}
   }
 </style>
 </head>
@@ -133,66 +147,65 @@
 <div class="page">
 
   <header class="topbar">
-    <div class="logo" aria-label="SuperHyre">
+    <a class="logo" href="index.html" aria-label="SuperHyre home">
       <svg viewBox="0 0 46 58" fill="var(--orange)" xmlns="http://www.w3.org/2000/svg">
-        <rect x="0" y="0" width="14" height="14"/>
-        <rect x="16" y="0" width="14" height="14"/>
-        <rect x="16" y="16" width="14" height="14"/>
-        <rect x="32" y="16" width="14" height="14"/>
-        <rect x="0" y="32" width="14" height="14"/>
-        <rect x="16" y="32" width="14" height="14"/>
+        <rect x="0" y="0" width="14" height="14"/><rect x="16" y="0" width="14" height="14"/>
+        <rect x="16" y="16" width="14" height="14"/><rect x="32" y="16" width="14" height="14"/>
+        <rect x="0" y="32" width="14" height="14"/><rect x="16" y="32" width="14" height="14"/>
         <rect x="0" y="16" width="14" height="14" opacity=".35"/>
       </svg>
-    </div>
-    <a href="#" class="get-started">get started</a>
+    </a>
+    <a href="talent.html" class="get-started">get started</a>
   </header>
 
   <section class="hero">
+    <span class="tick a"></span><span class="tick b"></span>
+    <span class="tick c"></span><span class="tick d"></span>
     <h1 class="wordmark">SUPER<span class="hyre">HYRE</span></h1>
-    <div class="hero-row">
-      <div class="hero-media">
-        <div class="media"><img src="assets/hero-hands.png" alt="" onerror="this.style.display='none'"></div>
-        <a href="#" class="pill pill-solid start">start hiring</a>
-      </div>
-      <div class="hero-text">
-        <p class="kicker">Recruitment, Rebuilt.</p>
-        <p class="lede">Most hiring processes are broken before you even post the job.</p>
-        <p class="hero-body">Wrong channels. Generic outreach. Resumes that look good on paper and fall apart in week two. SuperHyre exists because the old way of hiring is costing companies more than they admit.</p>
-        <a href="#how" class="pill pill-outline">see how we work</a>
+    <div class="hero-stage">
+      <img class="hands" src="assets/hero-hands.png" alt="Two hands reaching toward each other" onerror="this.style.display='none'">
+      <div class="hero-overlay">
+        <div class="hero-cell-l"><a href="talent.html" class="pill pill-solid">start hiring</a></div>
+        <div class="hero-text">
+          <p class="kicker">Recruitment, Rebuilt.</p>
+          <p class="lede">Most hiring processes are broken before you even post the job.</p>
+          <p class="hero-body">Wrong channels. Generic outreach. Resumes that look good on paper and fall apart in week two. SuperHyre exists because the old way of hiring is costing companies more than they admit.</p>
+        </div>
+        <div class="hero-cell-r"><a href="talent.html" class="pill pill-outline">see how we work</a></div>
       </div>
     </div>
   </section>
 
-  <section class="cards-wrap" id="how">
-    <div class="cards">
-      <article class="card">
-        <div class="media"><img src="assets/card-matching.png" alt="" onerror="this.style.display='none'"></div>
-        <div class="card-body">
-          <h3 class="card-title">Matching that doesn't guess</h3>
-          <p class="card-text">Most platforms match on keywords. Ours maps skills, trajectory, and cultural fit simultaneously. You get fewer candidates and better ones.</p>
+  <section class="features" id="how">
+    <div class="features__sticky">
+      <div class="features__track">
+        <div class="feat-intro">
+          <h2>How we <em>work</em></h2>
+          <p>Three things we do differently — keep scrolling to move through them.</p>
         </div>
-      </article>
-      <article class="card">
-        <div class="media"><img src="assets/card-vetting.png" alt="" onerror="this.style.display='none'"></div>
-        <div class="card-body">
-          <h3 class="card-title">Vetting that goes past the resume</h3>
-          <p class="card-text">Multi-stage screening before anyone reaches your desk. By the time you're talking to a candidate, we already have.</p>
-        </div>
-      </article>
-      <article class="card">
-        <div class="media"><img src="assets/card-speed.png" alt="" onerror="this.style.display='none'"></div>
-        <div class="card-body">
-          <h3 class="card-title">Speed that doesn't cut corners</h3>
-          <p class="card-text">A shortlist in 48 hours is the baseline, not the pitch. We built our process around your hiring calendar, not ours.</p>
-        </div>
-      </article>
-      <article class="card">
-        <div class="media"><img src="assets/card-people.png" alt="" onerror="this.style.display='none'"></div>
-        <div class="card-body">
-          <h3 class="card-title">The people are already here</h3>
-          <p class="card-text">We don't scrape LinkedIn on your behalf. Our talent pool is curated, active, and pre-vetted across industries and geographies.</p>
-        </div>
-      </article>
+        <article class="card">
+          <div class="media"><img src="assets/card-vetting.png" alt="" onerror="this.style.display='none'"></div>
+          <div class="card-body">
+            <h3 class="card-title">Vetting that goes past the resume</h3>
+            <p class="card-text">Multi-stage screening before anyone reaches your desk. By the time you're talking to a candidate, we already have.</p>
+          </div>
+        </article>
+        <article class="card">
+          <div class="media"><img src="assets/card-speed.png" alt="" onerror="this.style.display='none'"></div>
+          <div class="card-body">
+            <h3 class="card-title">Speed that doesn't cut corners</h3>
+            <p class="card-text">A shortlist in 48 hours is the baseline, not the pitch. We built our process around your hiring calendar, not ours.</p>
+          </div>
+        </article>
+        <article class="card">
+          <div class="media"><img src="assets/card-people.png" alt="" onerror="this.style.display='none'"></div>
+          <div class="card-body">
+            <h3 class="card-title">The people are already here</h3>
+            <p class="card-text">We don't scrape LinkedIn on your behalf. Our talent pool is curated, active, and pre-vetted across industries and geographies.</p>
+          </div>
+        </article>
+      </div>
+      <div class="scroll-hint">scroll <span>&#8594;</span></div>
     </div>
   </section>
 
@@ -205,20 +218,47 @@
         <a href="#" aria-label="Email"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2" y="4" width="20" height="16" rx="1.5"/><path d="M3 6l9 7 9-7"/></svg></a>
       </div>
       <div class="col"><h4>Resources</h4><ul><li><a href="#">Blog</a></li><li><a href="#">Case Studies</a></li><li><a href="#">Affiliates</a></li><li><a href="#">FAQ</a></li></ul></div>
-      <div class="col"><h4>Company</h4><ul><li><a href="#">About</a></li><li><a href="#">Careers</a></li><li><a href="#">Contact us</a></li></ul></div>
+      <div class="col"><h4>Company</h4><ul><li><a href="talent.html">About</a></li><li><a href="#">Careers</a></li><li><a href="#">Contact us</a></li></ul></div>
       <div class="col"><h4>Legal</h4><ul><li><a href="#">Privacy Policy</a></li><li><a href="#">Terms of Service</a></li></ul></div>
       <div class="col"><h4>Support</h4><ul><li><a href="#">Book a demo</a></li></ul></div>
     </div>
-
     <div class="stair">
-      <a href="#how" class="cta">how we work <span class="arrow">&#8599;</span></a>
+      <a href="talent.html" class="cta">how we work <span class="arrow">&#8599;</span></a>
       <div class="row-stairs"><span class="sq"></span><span class="sq"></span></div>
-      <a href="#" class="cta">start hiring <span class="arrow">&#8599;</span></a>
+      <a href="talent.html" class="cta">start hiring <span class="arrow">&#8599;</span></a>
     </div>
-
     <p class="copyright">© 2026 superhyre. All rights reserved.</p>
   </footer>
 
 </div>
+
+<script>
+(function(){
+  var features=document.querySelector('.features');
+  var sticky=features.querySelector('.features__sticky');
+  var track=features.querySelector('.features__track');
+  var MOBILE=860;
+  function onScroll(){
+    if(window.innerWidth<=MOBILE)return;
+    var dist=track.scrollWidth - sticky.clientWidth;
+    if(dist<=0){track.style.transform='translateX(0)';return;}
+    var top=features.getBoundingClientRect().top;
+    var total=features.offsetHeight - window.innerHeight;
+    var p=Math.min(1,Math.max(0,(-top)/total));
+    track.style.transform='translateX('+(-p*dist)+'px)';
+  }
+  function layout(){
+    if(window.innerWidth<=MOBILE){features.style.height='';track.style.transform='';return;}
+    var dist=track.scrollWidth - sticky.clientWidth;
+    if(dist<0)dist=0;
+    features.style.height=(window.innerHeight + dist)+'px';
+    onScroll();
+  }
+  window.addEventListener('scroll',onScroll,{passive:true});
+  window.addEventListener('resize',layout);
+  window.addEventListener('load',layout);
+  layout();
+})();
+</script>
 </body>
 </html>
