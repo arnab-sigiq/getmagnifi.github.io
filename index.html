@@ -7,15 +7,16 @@
 <meta name="description" content="SuperHyre exists because the old way of hiring is costing companies more than they admit. Recruitment, rebuilt." />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Fanwood+Text:ital@0;1&family=IBM+Plex+Sans:wght@300;400;500&family=Pixelify+Sans:wght@400;500&display=swap" rel="stylesheet" />
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@700;800;900&family=Fanwood+Text:ital@0;1&family=IBM+Plex+Sans:wght@300;400;500&family=Pixelify+Sans:wght@400;500&display=swap" rel="stylesheet" />
 <style>
   :root{
     --orange:#f15a24;--black:#0a0a0a;--rule:#d8d8d8;--rule-strong:#959595;
     --content:1240px;
-    --wm:'Archivo Black','Arial Black',Helvetica,sans-serif;
+    --wm:'Archivo','Helvetica Neue',Arial,sans-serif;
     --serif:'Fanwood Text',Georgia,serif;
     --pixel:'Pixelify Sans','Fanwood Text',serif;
     --ui:'IBM Plex Sans',system-ui,sans-serif;
+    --halo:0 0 8px #fff,0 0 8px #fff,0 0 4px #fff,0 0 4px #fff;
   }
   *{box-sizing:border-box;margin:0;padding:0;}
   html{scroll-behavior:smooth;overflow-x:hidden;}
@@ -29,50 +30,46 @@
   /* Top bar */
   .topbar{display:flex;align-items:stretch;justify-content:space-between;
     height:92px;border-bottom:1px solid var(--rule-strong);}
-  .logo{display:flex;align-items:center;padding-left:24px;}
-  .logo svg{width:46px;height:58px;}
+  .logo{display:flex;align-items:center;padding-left:26px;}
+  .logo svg{width:40px;height:52px;}
   .get-started{background:var(--orange);color:#fff;text-decoration:none;
     font-family:var(--pixel);font-size:22px;letter-spacing:.5px;
     padding:0 40px;display:flex;align-items:center;transition:filter .15s;}
   .get-started:hover{filter:brightness(1.08);}
 
-  /* Hero */
-  .hero{position:relative;padding:24px 24px 56px;overflow:hidden;}
-  .wordmark{font-family:var(--wm);line-height:.86;letter-spacing:-.02em;
-    font-size:clamp(60px,12.6vw,172px);padding-left:2vw;}
+  /* Hero — proportional to the Figma frame via container-query units */
+  .hero{position:relative;padding:14px 22px 36px;overflow:hidden;}
+  .hero-stage{position:relative;container-type:inline-size;
+    width:100%;max-width:1231px;margin:0 auto;aspect-ratio:1231 / 815;}
+  .wordmark{position:absolute;top:1%;left:50%;transform:translateX(-50%);
+    font-family:var(--wm);font-weight:800;font-size:13.2cqw;line-height:.9;
+    letter-spacing:-.025em;white-space:nowrap;z-index:2;}
   .wordmark .hyre{color:var(--orange);}
-  .hero-stage{position:relative;margin-top:-2.2vw;min-height:560px;}
-  .hands{position:absolute;inset:0;width:100%;height:100%;
-    object-fit:contain;object-position:center;pointer-events:none;z-index:0;}
-  .hero-overlay{position:relative;z-index:2;display:grid;
-    grid-template-columns:1fr minmax(300px,400px) 1fr;align-items:center;
-    min-height:560px;gap:20px;}
-  .hero-cell-l{display:flex;justify-content:flex-start;padding-left:1vw;}
-  .hero-cell-r{display:flex;justify-content:flex-end;align-items:flex-start;
-    padding-top:120px;}
-  .hero-text{display:flex;flex-direction:column;gap:16px;text-align:center;
-    padding:18px 10px;}
-  .kicker{font-style:italic;color:var(--orange);font-size:27px;}
-  .lede{font-style:italic;font-size:22px;line-height:1.3;}
-  .hero-body{font-size:19px;line-height:1.5;color:#1a1a1a;text-align:justify;}
-  .hero-text p{text-shadow:0 0 8px #fff,0 0 8px #fff,0 0 4px #fff,0 0 4px #fff;}
-
-  /* Pills */
-  .pill{font-family:var(--pixel);font-size:20px;border-radius:100px;
-    padding:15px 0;width:210px;text-align:center;text-decoration:none;
-    display:inline-block;transition:.15s;cursor:pointer;}
+  .hands{position:absolute;top:4%;left:-7%;width:114%;height:auto;
+    pointer-events:none;z-index:0;}
+  .hero-text{position:absolute;top:45%;left:50%;transform:translateX(-50%);
+    width:31%;z-index:3;display:flex;flex-direction:column;gap:1.2cqw;text-align:center;}
+  .kicker{font-style:italic;color:var(--orange);font-size:2.5cqw;text-shadow:var(--halo);}
+  .lede{font-style:italic;font-size:2cqw;line-height:1.3;text-shadow:var(--halo);}
+  .hero-body{font-size:1.82cqw;line-height:1.5;color:#161616;text-align:justify;
+    text-shadow:var(--halo);}
+  .pill{font-family:var(--pixel);border-radius:100px;text-align:center;
+    text-decoration:none;transition:.15s;cursor:pointer;z-index:4;}
+  .hero .pill{position:absolute;font-size:1.95cqw;width:18.8cqw;padding:1.35cqw 0;}
   .pill-solid{background:var(--orange);color:#fff;border:1px solid var(--orange);
     box-shadow:0 8px 22px rgba(241,90,36,.30);}
   .pill-solid:hover{filter:brightness(1.08);}
   .pill-outline{background:#fff;color:var(--black);border:1px solid var(--orange);}
   .pill-outline:hover{background:#fff7f3;}
+  .start{left:9.7%;top:41%;}
+  .see{left:69%;top:56%;}
 
-  /* decorative orange ticks */
-  .tick{position:absolute;width:11px;height:11px;background:var(--orange);z-index:1;}
-  .tick.a{left:10px;top:46%;width:6px;height:120px;}
-  .tick.b{right:14px;top:42%;width:6px;height:90px;}
-  .tick.c{left:18px;bottom:60px;}
-  .tick.d{right:18px;bottom:80px;border:2px solid var(--orange);background:transparent;}
+  /* decorative orange ticks (match Figma margin marks) */
+  .tick{position:absolute;background:var(--orange);z-index:1;}
+  .tick.a{left:11px;top:48%;width:6px;height:120px;}
+  .tick.b{right:14px;top:44%;width:6px;height:90px;}
+  .tick.c{left:18px;bottom:54px;width:11px;height:11px;}
+  .tick.d{right:18px;bottom:74px;width:11px;height:11px;border:2px solid var(--orange);background:transparent;}
 
   /* Features — pinned horizontal scroll */
   .features{position:relative;width:100vw;margin-left:calc(50% - 50vw);background:#fff;}
@@ -85,13 +82,12 @@
   .feat-intro h2 em{color:var(--orange);font-style:italic;}
   .feat-intro p{font-family:var(--ui);font-weight:300;font-size:15px;color:#555;margin-top:14px;}
   .card{flex:0 0 clamp(340px,40vw,700px);border:1px solid var(--orange);
-    background:#fff;display:flex;flex-direction:column;overflow:hidden;height:min(76vh,680px);}
-  .card .media{flex:1 1 auto;display:flex;align-items:center;justify-content:center;
-    background:#fff;border-bottom:1px solid var(--rule);overflow:hidden;min-height:0;}
+    background:#fff;display:flex;flex-direction:column;overflow:hidden;height:min(76vh,690px);}
+  .card .media{flex:0 0 62%;background:#fff;border-bottom:1px solid var(--orange);overflow:hidden;}
   .card .media img{width:100%;height:100%;object-fit:cover;object-position:center;display:block;}
-  .card-body{padding:22px 30px 30px;display:flex;flex-direction:column;gap:12px;flex:0 0 auto;}
-  .card-title{color:var(--orange);font-size:28px;line-height:1.12;}
-  .card-text{font-size:18px;line-height:1.45;color:#1a1a1a;}
+  .card-body{padding:24px 30px 28px;display:flex;flex-direction:column;gap:12px;flex:1 1 auto;}
+  .card-title{color:var(--orange);font-size:30px;line-height:1.12;}
+  .card-text{font-size:19px;line-height:1.45;color:#1a1a1a;}
   .scroll-hint{position:absolute;bottom:22px;left:50%;transform:translateX(-50%);
     font-family:var(--ui);font-size:13px;letter-spacing:.14em;color:#999;
     text-transform:uppercase;display:flex;gap:10px;align-items:center;}
@@ -121,25 +117,25 @@
 
   /* Responsive */
   @media(max-width:860px){
-    .hero-stage{min-height:auto;}
-    .hands{position:relative;height:230px;object-fit:contain;margin-bottom:10px;}
-    .hero-overlay{position:static;grid-template-columns:1fr;min-height:auto;gap:26px;}
-    .hero-cell-l,.hero-cell-r{justify-content:center;padding:0;}
-    .hero-text{text-align:left;}
+    .hero-stage{aspect-ratio:auto;display:flex;flex-direction:column;gap:22px;align-items:center;}
+    .wordmark{position:static;transform:none;font-size:clamp(46px,13vw,92px);white-space:normal;text-align:center;}
+    .hands{position:relative;top:0;left:0;width:100%;}
+    .hero-text{position:static;transform:none;width:100%;text-align:left;}
+    .kicker{font-size:24px;}.lede{font-size:21px;}.hero-body{font-size:18px;}
+    .hero .pill{position:static;font-size:19px;width:100%;max-width:300px;padding:15px 0;}
     .tick{display:none;}
     .features{width:auto;margin-left:0;}
     .features__sticky{position:static;height:auto;display:block;padding:30px 0;}
     .features__track{flex-direction:column;padding:0 20px;gap:24px;transform:none!important;}
     .feat-intro{width:auto;}
     .card{flex-basis:auto;width:100%;height:auto;}
-    .card .media{height:240px;flex:0 0 240px;}
+    .card .media{flex:0 0 240px;height:240px;}
     .scroll-hint{display:none;}
   }
   @media(max-width:600px){
     .topbar{height:70px;}.get-started{font-size:18px;padding:0 22px;}
     .footer-cols{grid-template-columns:1fr 1fr;}
     .socials{flex-direction:row;border-right:none;border-bottom:1px solid var(--rule-strong);padding-bottom:14px;grid-column:1/-1;}
-    .pill{width:100%;}
     .stair{position:static;align-items:flex-start;margin-top:40px;}
   }
 </style>
@@ -149,11 +145,12 @@
 
   <header class="topbar">
     <a class="logo" href="index.html" aria-label="SuperHyre home">
-      <svg viewBox="0 0 46 58" fill="var(--orange)" xmlns="http://www.w3.org/2000/svg">
-        <rect x="0" y="0" width="14" height="14"/><rect x="16" y="0" width="14" height="14"/>
-        <rect x="16" y="16" width="14" height="14"/><rect x="32" y="16" width="14" height="14"/>
-        <rect x="0" y="32" width="14" height="14"/><rect x="16" y="32" width="14" height="14"/>
-        <rect x="0" y="16" width="14" height="14" opacity=".35"/>
+      <svg viewBox="0 0 41 69" xmlns="http://www.w3.org/2000/svg" fill="var(--orange)">
+        <rect x="0" y="0" width="13" height="13"/><rect x="14" y="0" width="13" height="13"/><rect x="28" y="0" width="13" height="13"/>
+        <rect x="0" y="14" width="13" height="13"/>
+        <rect x="0" y="28" width="13" height="13"/><rect x="14" y="28" width="13" height="13"/><rect x="28" y="28" width="13" height="13"/>
+        <rect x="28" y="42" width="13" height="13"/>
+        <rect x="0" y="56" width="13" height="13"/><rect x="14" y="56" width="13" height="13"/><rect x="28" y="56" width="13" height="13"/>
       </svg>
     </a>
     <a href="talent.html" class="get-started">get started</a>
@@ -162,18 +159,16 @@
   <section class="hero">
     <span class="tick a"></span><span class="tick b"></span>
     <span class="tick c"></span><span class="tick d"></span>
-    <h1 class="wordmark">SUPER<span class="hyre">HYRE</span></h1>
     <div class="hero-stage">
+      <h1 class="wordmark">SUPER<span class="hyre">HYRE</span></h1>
       <img class="hands" src="assets/hero-hands.png" alt="Two hands reaching toward each other" onerror="this.style.display='none'">
-      <div class="hero-overlay">
-        <div class="hero-cell-l"><a href="talent.html" class="pill pill-solid">start hiring</a></div>
-        <div class="hero-text">
-          <p class="kicker">Recruitment, Rebuilt.</p>
-          <p class="lede">Most hiring processes are broken before you even post the job.</p>
-          <p class="hero-body">Wrong channels. Generic outreach. Resumes that look good on paper and fall apart in week two. SuperHyre exists because the old way of hiring is costing companies more than they admit.</p>
-        </div>
-        <div class="hero-cell-r"><a href="talent.html" class="pill pill-outline">see how we work</a></div>
+      <div class="hero-text">
+        <p class="kicker">Recruitment, Rebuilt.</p>
+        <p class="lede">Most hiring processes are broken before you even post the job.</p>
+        <p class="hero-body">Wrong channels. Generic outreach. Resumes that look good on paper and fall apart in week two. SuperHyre exists because the old way of hiring is costing companies more than they admit.</p>
       </div>
+      <a href="talent.html" class="pill pill-solid start">start hiring</a>
+      <a href="talent.html" class="pill pill-outline see">see how we work</a>
     </div>
   </section>
 
