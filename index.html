@@ -29,12 +29,15 @@
 
   /* Top bar */
   .topbar{display:flex;align-items:stretch;justify-content:space-between;
-    height:92px;border-bottom:1px solid var(--rule-strong);}
-  .logo{display:flex;align-items:center;padding-left:26px;}
-  .logo svg{width:40px;height:52px;}
+    height:95px;border-bottom:1px solid var(--rule-strong);position:relative;}
+  .logo{display:flex;align-items:center;padding-left:26px;position:relative;}
+  .logo .logo-img{height:56px;width:auto;display:block;}
+  .logo svg{width:42px;height:54px;}
   .get-started{background:var(--orange);color:#fff;text-decoration:none;
     font-family:var(--pixel);font-size:22px;letter-spacing:.5px;
-    padding:0 40px;display:flex;align-items:center;transition:filter .15s;}
+    width:140px;margin-right:16px;
+    display:flex;align-items:flex-end;justify-content:center;padding-bottom:16px;
+    transition:filter .15s;}
   .get-started:hover{filter:brightness(1.08);}
 
   /* Hero — proportional to the Figma frame via container-query units */
@@ -145,7 +148,9 @@
 
   <header class="topbar">
     <a class="logo" href="index.html" aria-label="SuperHyre home">
-      <svg viewBox="0 0 41 69" xmlns="http://www.w3.org/2000/svg" fill="var(--orange)">
+      <img class="logo-img" src="assets/logo.png" alt="SuperHyre"
+           onerror="this.style.display='none';this.nextElementSibling.style.display='block'">
+      <svg style="display:none" viewBox="0 0 41 69" xmlns="http://www.w3.org/2000/svg" fill="var(--orange)">
         <rect x="0" y="0" width="13" height="13"/><rect x="14" y="0" width="13" height="13"/><rect x="28" y="0" width="13" height="13"/>
         <rect x="0" y="14" width="13" height="13"/>
         <rect x="0" y="28" width="13" height="13"/><rect x="14" y="28" width="13" height="13"/><rect x="28" y="28" width="13" height="13"/>
