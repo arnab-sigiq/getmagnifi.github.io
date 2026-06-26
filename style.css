@@ -62,10 +62,10 @@ a{color:inherit;}
   width:100%;max-width:1231px;margin:0 auto;aspect-ratio:1231 / 840;
 }
 .wordmark{position:absolute;top:1%;left:50%;transform:translateX(-50%);width:95%;height:auto;display:block;z-index:2;}
-.hands{position:absolute;top:8%;left:-12%;width:120%;height:auto;pointer-events:none;z-index:0;}
+.hands{position:absolute;top:0;left:-12%;width:120%;height:auto;pointer-events:none;z-index:0;}
 
 .hero-text{
-  position:absolute;top:51%;left:37%;width:27%;z-index:3;
+  position:absolute;top:54%;left:40%;width:26%;z-index:3;
   display:flex;flex-direction:column;gap:1.3cqw;text-align:left;
 }
 .kicker{font-style:italic;color:var(--accent);font-size:2.1cqw;text-align:center;text-shadow:var(--halo);}
@@ -78,8 +78,8 @@ a{color:inherit;}
 .pill-solid:hover{filter:brightness(1.07);}
 .pill-outline{background:#fff;color:var(--black);border:1px solid var(--accent);}
 .pill-outline:hover{background:#f3f7f3;}
-.start{left:16%;top:44%;}
-.see{left:65%;top:58%;}
+.start{left:11%;top:46%;}
+.see{left:64%;top:58%;}
 
 /* decorative ticks */
 .tick{position:absolute;background:var(--accent);z-index:1;}
