@@ -44,10 +44,8 @@
   .hero{position:relative;padding:14px 22px 36px;overflow:hidden;}
   .hero-stage{position:relative;container-type:inline-size;
     width:100%;max-width:1231px;margin:0 auto;aspect-ratio:1231 / 815;}
-  .wordmark{position:absolute;top:1%;left:50%;transform:translateX(-50%);
-    font-family:var(--wm);font-weight:700;font-size:13.6cqw;line-height:.9;
-    letter-spacing:-.02em;white-space:nowrap;z-index:2;}
-  .wordmark .hyre{color:var(--orange);}
+  .wordmark{position:absolute;top:1.5%;left:50%;transform:translateX(-50%);
+    width:95%;height:auto;display:block;z-index:2;}
   .hands{position:absolute;top:4%;left:-7%;width:114%;height:auto;
     pointer-events:none;z-index:0;}
   .hero-text{position:absolute;top:45%;left:50%;transform:translateX(-50%);
@@ -121,7 +119,7 @@
   /* Responsive */
   @media(max-width:860px){
     .hero-stage{aspect-ratio:auto;display:flex;flex-direction:column;gap:22px;align-items:center;}
-    .wordmark{position:static;transform:none;font-size:clamp(46px,13vw,92px);white-space:normal;text-align:center;}
+    .wordmark{position:static;transform:none;width:100%;}
     .hands{position:relative;top:0;left:0;width:100%;}
     .hero-text{position:static;transform:none;width:100%;text-align:left;}
     .kicker{font-size:24px;}.lede{font-size:21px;}.hero-body{font-size:18px;}
@@ -165,7 +163,11 @@
     <span class="tick a"></span><span class="tick b"></span>
     <span class="tick c"></span><span class="tick d"></span>
     <div class="hero-stage">
-      <h1 class="wordmark">SUPER<span class="hyre">HYRE</span></h1>
+      <svg class="wordmark" viewBox="0 0 1180 154" role="img" aria-label="SuperHyre" xmlns="http://www.w3.org/2000/svg">
+        <text x="590" y="122" text-anchor="middle" textLength="1168" lengthAdjust="spacingAndGlyphs"
+          font-family="'Helvetica Neue',Helvetica,Arial,sans-serif" font-weight="700" font-size="152" fill="#0a0a0a"
+        >SUPER<tspan fill="#f15a24">HYRE</tspan></text>
+      </svg>
       <img class="hands" src="assets/hero-hands.png" alt="Two hands reaching toward each other" onerror="this.style.display='none'">
       <div class="hero-text">
         <p class="kicker">Recruitment, Rebuilt.</p>
