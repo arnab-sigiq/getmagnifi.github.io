@@ -44,7 +44,7 @@
   /* Hero */
   .hero{position:relative;padding:14px 22px 34px;overflow:hidden;}
   .hero-stage{position:relative;container-type:inline-size;
-    width:100%;max-width:1231px;margin:0 auto;aspect-ratio:1231 / 815;}
+    width:100%;max-width:1231px;margin:0 auto;aspect-ratio:1231 / 760;}
   .wordmark{position:absolute;top:1.5%;left:50%;transform:translateX(-50%);
     width:95%;height:auto;display:block;z-index:2;}
   .hands{position:absolute;top:4%;left:-7%;width:114%;height:auto;pointer-events:none;z-index:0;}
@@ -76,7 +76,7 @@
     display:flex;align-items:center;border-bottom:1px solid var(--rule-strong);}
   .features__track{display:flex;gap:44px;padding:0 64px;will-change:transform;align-items:stretch;}
   .card{flex:0 0 clamp(330px,33vw,560px);border:1px solid var(--accent);
-    background:#fff;display:flex;flex-direction:column;overflow:hidden;height:min(78vh,700px);}
+    background:#fff;display:flex;flex-direction:column;overflow:hidden;height:min(88vh,720px);}
   .card .media{flex:0 0 62%;background:#fff;border-bottom:1px solid var(--accent);overflow:hidden;}
   .card .media img{width:100%;height:100%;object-fit:cover;object-position:center;display:block;}
   .card-body{padding:24px 30px 28px;display:flex;flex-direction:column;gap:14px;flex:1 1 auto;}
@@ -88,8 +88,9 @@
   .scroll-hint span{color:var(--accent);}
 
   /* Footer */
-  footer{padding:60px 24px 26px;position:relative;}
-  .footer-cols{display:grid;grid-template-columns:46px repeat(4,1fr);gap:24px 36px;max-width:980px;}
+  footer{padding:48px 24px 22px;}
+  .footer-top{display:flex;justify-content:space-between;align-items:flex-end;gap:40px;flex-wrap:wrap;}
+  .footer-cols{display:grid;grid-template-columns:46px repeat(4,1fr);gap:16px 34px;flex:1 1 560px;max-width:880px;}
   .socials{display:flex;flex-direction:column;gap:26px;border-right:1px solid var(--rule-strong);padding-right:6px;}
   .socials a{color:var(--black);display:block;transition:color .15s;}
   .socials a:hover{color:var(--accent);}
@@ -99,15 +100,15 @@
   .col li{margin-bottom:9px;}
   .col a{font-family:var(--ui);font-weight:300;font-size:15px;color:#222;text-decoration:none;}
   .col a:hover{color:var(--accent);text-decoration:underline;}
-  .stair{position:absolute;right:24px;bottom:64px;display:flex;flex-direction:column;align-items:flex-end;}
+  .stair{display:flex;flex-direction:column;align-items:flex-end;flex:0 0 auto;}
   .row-stairs{display:flex;}
-  .sq{width:44px;height:44px;background:var(--accent);}
+  .sq{width:42px;height:42px;background:var(--accent);}
   .cta{font-family:var(--pixel);font-size:22px;color:#fff;background:var(--accent);
-    text-decoration:none;height:44px;padding:0 22px;display:flex;align-items:center;gap:10px;transition:filter .15s;}
+    text-decoration:none;height:42px;padding:0 22px;display:flex;align-items:center;gap:10px;transition:filter .15s;}
   .cta:hover{filter:brightness(1.07);}
   .cta .arrow{font-family:var(--ui);font-size:17px;}
   .copyright{font-family:var(--ui);font-weight:500;font-size:14px;color:#444;
-    border-top:1px solid var(--rule);margin-top:46px;padding-top:18px;}
+    border-top:1px solid var(--rule);margin-top:30px;padding-top:16px;}
 
   /* Responsive */
   @media(max-width:860px){
@@ -198,6 +199,7 @@
   </section>
 
   <footer>
+    <div class="footer-top">
     <div class="footer-cols">
       <div class="socials">
         <a href="#" aria-label="LinkedIn"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.34V9h3.42v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 110-4.13 2.06 2.06 0 010 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.72v20.56C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.72V1.72C24 .77 23.2 0 22.22 0z"/></svg></a>
@@ -214,6 +216,7 @@
       <a href="talent.html" class="cta">how we work <span class="arrow">&#8599;</span></a>
       <div class="row-stairs"><span class="sq"></span><span class="sq"></span></div>
       <a href="talent.html" class="cta">start hiring <span class="arrow">&#8599;</span></a>
+    </div>
     </div>
     <p class="copyright">© 2026 superhyre. All rights reserved.</p>
   </footer>
