@@ -7,14 +7,16 @@
 <meta name="description" content="SuperHyre exists because the old way of hiring is costing companies more than they admit. Recruitment, rebuilt." />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@700;800;900&family=Fanwood+Text:ital@0;1&family=IBM+Plex+Sans:wght@300;400;500&family=Pixelify+Sans:wght@400;500&display=swap" rel="stylesheet" />
+<link href="https://fonts.googleapis.com/css2?family=Fanwood+Text:ital@0;1&family=IBM+Plex+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
 <style>
+  @font-face{font-family:'PP Mondwest';src:url('assets/mondwest-neuebit-font/ppmondwest-regular.otf') format('opentype');font-weight:400;font-display:swap;}
+  @font-face{font-family:'PP NeueBit';src:url('assets/mondwest-neuebit-font/ppneuebit-bold.otf') format('opentype');font-weight:700;font-display:swap;}
   :root{
-    --orange:#f15a24;--black:#0a0a0a;--rule:#d8d8d8;--rule-strong:#959595;
+    --accent:#4D7457;--black:#0a0a0a;--rule:#d8d8d8;--rule-strong:#9a9a9a;
     --content:1240px;
     --wm:'Helvetica Neue',Helvetica,Arial,sans-serif;
     --serif:'Fanwood Text',Georgia,serif;
-    --pixel:'Pixelify Sans','Fanwood Text',serif;
+    --pixel:'PP Mondwest','Fanwood Text',serif;
     --ui:'IBM Plex Sans',system-ui,sans-serif;
     --halo:0 0 8px #fff,0 0 8px #fff,0 0 4px #fff,0 0 4px #fff;
   }
@@ -24,94 +26,85 @@
     -webkit-font-smoothing:antialiased;line-height:1.45;}
   .page{max-width:var(--content);margin:0 auto;position:relative;
     border-left:1px solid var(--rule-strong);border-right:1px solid var(--rule-strong);}
-  @media(max-width:1280px){.page{border:none;}}
   a{color:inherit;}
 
   /* Top bar */
   .topbar{display:flex;align-items:stretch;justify-content:space-between;
     height:95px;border-bottom:1px solid var(--rule-strong);position:relative;}
-  .logo{display:flex;align-items:center;padding-left:26px;position:relative;}
-  .logo .logo-img{height:56px;width:auto;display:block;}
-  .logo svg{width:42px;height:54px;}
-  .get-started{background:var(--orange);color:#fff;text-decoration:none;
-    font-family:var(--pixel);font-size:22px;letter-spacing:.5px;
-    width:140px;margin-right:16px;
-    display:flex;align-items:flex-end;justify-content:center;padding-bottom:16px;
+  .logo{display:flex;align-items:center;padding-left:26px;}
+  .logo .logo-img{height:54px;width:auto;display:block;}
+  .logo svg{width:30px;height:60px;}
+  .get-started{background:var(--accent);color:#fff;text-decoration:none;
+    font-family:var(--pixel);font-size:23px;letter-spacing:.4px;
+    width:142px;margin-right:16px;
+    display:flex;align-items:flex-end;justify-content:center;padding-bottom:15px;
     transition:filter .15s;}
-  .get-started:hover{filter:brightness(1.08);}
+  .get-started:hover{filter:brightness(1.07);}
 
-  /* Hero — proportional to the Figma frame via container-query units */
-  .hero{position:relative;padding:14px 22px 36px;overflow:hidden;}
+  /* Hero */
+  .hero{position:relative;padding:14px 22px 34px;overflow:hidden;}
   .hero-stage{position:relative;container-type:inline-size;
     width:100%;max-width:1231px;margin:0 auto;aspect-ratio:1231 / 815;}
   .wordmark{position:absolute;top:1.5%;left:50%;transform:translateX(-50%);
     width:95%;height:auto;display:block;z-index:2;}
-  .hands{position:absolute;top:4%;left:-7%;width:114%;height:auto;
-    pointer-events:none;z-index:0;}
+  .hands{position:absolute;top:4%;left:-7%;width:114%;height:auto;pointer-events:none;z-index:0;}
   .hero-text{position:absolute;top:45%;left:50%;transform:translateX(-50%);
     width:31%;z-index:3;display:flex;flex-direction:column;gap:1.2cqw;text-align:center;}
-  .kicker{font-style:italic;color:var(--orange);font-size:2.5cqw;text-shadow:var(--halo);}
+  .kicker{font-style:italic;color:var(--accent);font-size:2.5cqw;text-shadow:var(--halo);}
   .lede{font-style:italic;font-size:2cqw;line-height:1.3;text-shadow:var(--halo);}
-  .hero-body{font-size:1.82cqw;line-height:1.5;color:#161616;text-align:justify;
-    text-shadow:var(--halo);}
-  .pill{font-family:var(--pixel);border-radius:100px;text-align:center;
-    text-decoration:none;transition:.15s;cursor:pointer;z-index:4;}
-  .hero .pill{position:absolute;font-size:1.95cqw;width:18.8cqw;padding:1.35cqw 0;}
-  .pill-solid{background:var(--orange);color:#fff;border:1px solid var(--orange);
-    box-shadow:0 8px 22px rgba(241,90,36,.30);}
-  .pill-solid:hover{filter:brightness(1.08);}
-  .pill-outline{background:#fff;color:var(--black);border:1px solid var(--orange);}
-  .pill-outline:hover{background:#fff7f3;}
+  .hero-body{font-size:1.82cqw;line-height:1.5;color:#161616;text-align:justify;text-shadow:var(--halo);}
+  .pill{font-family:var(--pixel);border-radius:100px;text-align:center;text-decoration:none;transition:.15s;cursor:pointer;z-index:4;}
+  .hero .pill{position:absolute;font-size:2cqw;width:18.8cqw;padding:1.35cqw 0;}
+  .pill-solid{background:var(--accent);color:#fff;border:1px solid var(--accent);box-shadow:0 8px 22px rgba(77,116,87,.30);}
+  .pill-solid:hover{filter:brightness(1.07);}
+  .pill-outline{background:#fff;color:var(--black);border:1px solid var(--accent);}
+  .pill-outline:hover{background:#f3f7f3;}
   .start{left:9.7%;top:41%;}
   .see{left:69%;top:56%;}
 
-  /* decorative orange ticks (match Figma margin marks) */
-  .tick{position:absolute;background:var(--orange);z-index:1;}
+  /* decorative ticks */
+  .tick{position:absolute;background:var(--accent);z-index:1;}
   .tick.a{left:11px;top:48%;width:6px;height:120px;}
   .tick.b{right:14px;top:44%;width:6px;height:90px;}
   .tick.c{left:18px;bottom:54px;width:11px;height:11px;}
-  .tick.d{right:18px;bottom:74px;width:11px;height:11px;border:2px solid var(--orange);background:transparent;}
+  .tick.d{right:18px;bottom:74px;width:11px;height:11px;border:2px solid var(--accent);background:transparent;}
 
-  /* Features — pinned horizontal scroll */
-  .features{position:relative;width:100vw;margin-left:calc(50% - 50vw);background:#fff;}
+  /* Features — pinned horizontal scroll, kept INSIDE the content boundary */
+  .features{position:relative;background:#fff;
+    border-top:1px solid var(--rule-strong);}
   .features__sticky{position:sticky;top:0;height:100vh;overflow:hidden;
-    display:flex;align-items:center;
-    border-top:1px solid var(--rule-strong);border-bottom:1px solid var(--rule-strong);}
-  .features__track{display:flex;gap:40px;padding:0 10vw;will-change:transform;align-items:stretch;}
-  .feat-intro{flex:0 0 auto;align-self:center;width:300px;padding-right:10px;}
-  .feat-intro h2{font-family:var(--serif);font-size:40px;line-height:1.1;}
-  .feat-intro h2 em{color:var(--orange);font-style:italic;}
-  .feat-intro p{font-family:var(--ui);font-weight:300;font-size:15px;color:#555;margin-top:14px;}
-  .card{flex:0 0 clamp(340px,40vw,700px);border:1px solid var(--orange);
-    background:#fff;display:flex;flex-direction:column;overflow:hidden;height:min(76vh,690px);}
-  .card .media{flex:0 0 62%;background:#fff;border-bottom:1px solid var(--orange);overflow:hidden;}
+    display:flex;align-items:center;border-bottom:1px solid var(--rule-strong);}
+  .features__track{display:flex;gap:44px;padding:0 64px;will-change:transform;align-items:stretch;}
+  .card{flex:0 0 clamp(330px,33vw,560px);border:1px solid var(--accent);
+    background:#fff;display:flex;flex-direction:column;overflow:hidden;height:min(78vh,700px);}
+  .card .media{flex:0 0 62%;background:#fff;border-bottom:1px solid var(--accent);overflow:hidden;}
   .card .media img{width:100%;height:100%;object-fit:cover;object-position:center;display:block;}
-  .card-body{padding:24px 30px 28px;display:flex;flex-direction:column;gap:12px;flex:1 1 auto;}
-  .card-title{color:var(--orange);font-size:30px;line-height:1.12;}
+  .card-body{padding:24px 30px 28px;display:flex;flex-direction:column;gap:14px;flex:1 1 auto;}
+  .card-title{font-family:var(--pixel);color:var(--accent);font-size:30px;line-height:1.1;}
   .card-text{font-size:19px;line-height:1.45;color:#1a1a1a;}
   .scroll-hint{position:absolute;bottom:22px;left:50%;transform:translateX(-50%);
-    font-family:var(--ui);font-size:13px;letter-spacing:.14em;color:#999;
-    text-transform:uppercase;display:flex;gap:10px;align-items:center;}
-  .scroll-hint span{color:var(--orange);}
+    font-family:var(--ui);font-size:13px;letter-spacing:.14em;color:#999;text-transform:uppercase;
+    display:flex;gap:10px;align-items:center;}
+  .scroll-hint span{color:var(--accent);}
 
   /* Footer */
   footer{padding:60px 24px 26px;position:relative;}
   .footer-cols{display:grid;grid-template-columns:46px repeat(4,1fr);gap:24px 36px;max-width:980px;}
   .socials{display:flex;flex-direction:column;gap:26px;border-right:1px solid var(--rule-strong);padding-right:6px;}
   .socials a{color:var(--black);display:block;transition:color .15s;}
-  .socials a:hover{color:var(--orange);}
+  .socials a:hover{color:var(--accent);}
   .socials svg{width:23px;height:23px;}
   .col h4{font-family:var(--ui);font-weight:500;font-size:15px;margin-bottom:14px;}
   .col ul{list-style:none;}
   .col li{margin-bottom:9px;}
   .col a{font-family:var(--ui);font-weight:300;font-size:15px;color:#222;text-decoration:none;}
-  .col a:hover{color:var(--orange);text-decoration:underline;}
+  .col a:hover{color:var(--accent);text-decoration:underline;}
   .stair{position:absolute;right:24px;bottom:64px;display:flex;flex-direction:column;align-items:flex-end;}
   .row-stairs{display:flex;}
-  .sq{width:44px;height:44px;background:var(--orange);}
-  .cta{font-family:var(--pixel);font-size:21px;color:#fff;background:var(--orange);
+  .sq{width:44px;height:44px;background:var(--accent);}
+  .cta{font-family:var(--pixel);font-size:22px;color:#fff;background:var(--accent);
     text-decoration:none;height:44px;padding:0 22px;display:flex;align-items:center;gap:10px;transition:filter .15s;}
-  .cta:hover{filter:brightness(1.08);}
+  .cta:hover{filter:brightness(1.07);}
   .cta .arrow{font-family:var(--ui);font-size:17px;}
   .copyright{font-family:var(--ui);font-weight:500;font-size:14px;color:#444;
     border-top:1px solid var(--rule);margin-top:46px;padding-top:18px;}
@@ -125,16 +118,14 @@
     .kicker{font-size:24px;}.lede{font-size:21px;}.hero-body{font-size:18px;}
     .hero .pill{position:static;font-size:19px;width:100%;max-width:300px;padding:15px 0;}
     .tick{display:none;}
-    .features{width:auto;margin-left:0;}
     .features__sticky{position:static;height:auto;display:block;padding:30px 0;}
     .features__track{flex-direction:column;padding:0 20px;gap:24px;transform:none!important;}
-    .feat-intro{width:auto;}
     .card{flex-basis:auto;width:100%;height:auto;}
     .card .media{flex:0 0 240px;height:240px;}
     .scroll-hint{display:none;}
   }
   @media(max-width:600px){
-    .topbar{height:70px;}.get-started{font-size:18px;padding:0 22px;}
+    .topbar{height:74px;}.get-started{font-size:19px;width:120px;}
     .footer-cols{grid-template-columns:1fr 1fr;}
     .socials{flex-direction:row;border-right:none;border-bottom:1px solid var(--rule-strong);padding-bottom:14px;grid-column:1/-1;}
     .stair{position:static;align-items:flex-start;margin-top:40px;}
@@ -148,12 +139,9 @@
     <a class="logo" href="index.html" aria-label="SuperHyre home">
       <img class="logo-img" src="assets/logo.svg" alt="SuperHyre"
            onerror="if(this.dataset.tried){this.style.display='none';this.nextElementSibling.style.display='block';}else{this.dataset.tried=1;this.src='assets/logo.png';}">
-      <svg style="display:none" viewBox="0 0 41 69" xmlns="http://www.w3.org/2000/svg" fill="var(--orange)">
-        <rect x="0" y="0" width="13" height="13"/><rect x="14" y="0" width="13" height="13"/><rect x="28" y="0" width="13" height="13"/>
-        <rect x="0" y="14" width="13" height="13"/>
-        <rect x="0" y="28" width="13" height="13"/><rect x="14" y="28" width="13" height="13"/><rect x="28" y="28" width="13" height="13"/>
-        <rect x="28" y="42" width="13" height="13"/>
-        <rect x="0" y="56" width="13" height="13"/><rect x="14" y="56" width="13" height="13"/><rect x="28" y="56" width="13" height="13"/>
+      <svg style="display:none" viewBox="0 0 31 62" xmlns="http://www.w3.org/2000/svg" fill="var(--accent)">
+        <rect x="15.5" y="0" width="15.5" height="15.5"/><rect x="0" y="15.5" width="15.5" height="15.5"/>
+        <rect x="15.5" y="31" width="15.5" height="15.5"/><rect x="0" y="46.5" width="15.5" height="15.5"/>
       </svg>
     </a>
     <a href="talent.html" class="get-started">get started</a>
@@ -166,9 +154,10 @@
       <svg class="wordmark" viewBox="0 0 1180 154" role="img" aria-label="SuperHyre" xmlns="http://www.w3.org/2000/svg">
         <text x="590" y="122" text-anchor="middle" textLength="1168" lengthAdjust="spacingAndGlyphs"
           font-family="'Helvetica Neue',Helvetica,Arial,sans-serif" font-weight="700" font-size="152" fill="#0a0a0a"
-        >SUPER<tspan fill="#f15a24">HYRE</tspan></text>
+        >SUPER<tspan fill="#4D7457">HYRE</tspan></text>
       </svg>
-      <img class="hands" src="assets/hero-hands.png" alt="Two hands reaching toward each other" onerror="this.style.display='none'">
+      <img class="hands" src="assets/hero-hands.svg" alt="Two hands reaching toward each other"
+           onerror="this.onerror=null;this.src='assets/hero-hands.png'">
       <div class="hero-text">
         <p class="kicker">Recruitment, Rebuilt.</p>
         <p class="lede">Most hiring processes are broken before you even post the job.</p>
@@ -182,26 +171,22 @@
   <section class="features" id="how">
     <div class="features__sticky">
       <div class="features__track">
-        <div class="feat-intro">
-          <h2>How we <em>work</em></h2>
-          <p>Three things we do differently — keep scrolling to move through them.</p>
-        </div>
         <article class="card">
-          <div class="media"><img src="assets/card-vetting.png" alt="" onerror="this.style.display='none'"></div>
+          <div class="media"><img src="assets/card-vetting.svg" alt="" onerror="this.onerror=null;this.src='assets/card-vetting.png'"></div>
           <div class="card-body">
             <h3 class="card-title">Vetting that goes past the resume</h3>
             <p class="card-text">Multi-stage screening before anyone reaches your desk. By the time you're talking to a candidate, we already have.</p>
           </div>
         </article>
         <article class="card">
-          <div class="media"><img src="assets/card-speed.png" alt="" onerror="this.style.display='none'"></div>
+          <div class="media"><img src="assets/card-speed.svg" alt="" onerror="this.onerror=null;this.src='assets/card-speed.png'"></div>
           <div class="card-body">
             <h3 class="card-title">Speed that doesn't cut corners</h3>
             <p class="card-text">A shortlist in 48 hours is the baseline, not the pitch. We built our process around your hiring calendar, not ours.</p>
           </div>
         </article>
         <article class="card">
-          <div class="media"><img src="assets/card-people.png" alt="" onerror="this.style.display='none'"></div>
+          <div class="media"><img src="assets/card-people.svg" alt="" onerror="this.onerror=null;this.src='assets/card-people.png'"></div>
           <div class="card-body">
             <h3 class="card-title">The people are already here</h3>
             <p class="card-text">We don't scrape LinkedIn on your behalf. Our talent pool is curated, active, and pre-vetted across industries and geographies.</p>
