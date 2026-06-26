@@ -13,7 +13,7 @@
     var dist = track.scrollWidth - sticky.clientWidth;
     if (dist <= 0) { track.style.transform = 'translateX(0)'; return; }
     var top = features.getBoundingClientRect().top;
-    var total = features.offsetHeight - window.innerHeight;
+    var total = features.offsetHeight - sticky.offsetHeight;
     var p = Math.min(1, Math.max(0, (-top) / total));
     track.style.transform = 'translateX(' + (-p * dist) + 'px)';
   }
@@ -26,7 +26,7 @@
     }
     var dist = track.scrollWidth - sticky.clientWidth;
     if (dist < 0) dist = 0;
-    features.style.height = (window.innerHeight + dist) + 'px';
+    features.style.height = (sticky.offsetHeight + dist) + 'px';
     onScroll();
   }
 
