@@ -54,11 +54,18 @@
 
   /* Testimonial carousel */
   .quotes{border-top:1px solid var(--rule-strong);border-bottom:1px solid var(--rule-strong);
-    padding:70px 80px;position:relative;}
-  .quote{max-width:640px;margin:0 auto;text-align:center;}
-  .quote blockquote{font-family:var(--serif);font-size:23px;line-height:1.5;color:#111;}
-  .quote .who{margin-top:26px;color:var(--orange);font-size:18px;line-height:1.4;}
-  .quote .who .org{display:block;font-size:16px;opacity:.85;}
+    padding:72px 90px;position:relative;overflow:hidden;}
+  .quote{max-width:560px;margin:0 auto;text-align:center;position:relative;z-index:2;}
+  .quote blockquote{font-family:var(--serif);font-size:23px;line-height:1.55;color:#111;}
+  .quote .who{margin-top:26px;color:var(--accent);font-size:18px;line-height:1.4;}
+  .quote .who .org{display:block;font-size:16px;opacity:.9;}
+  .q-side{position:absolute;top:50%;transform:translateY(-50%);width:300px;opacity:.18;
+    font-family:var(--serif);text-align:center;pointer-events:none;color:#111;z-index:1;}
+  .q-side blockquote{font-size:18px;line-height:1.5;}
+  .q-side .who{margin-top:14px;color:var(--accent);font-size:15px;}
+  .q-side .who .org{display:block;font-size:14px;}
+  .q-side.left{left:-78px;}
+  .q-side.right{right:-78px;}
   .q-btn{position:absolute;top:50%;transform:translateY(-50%);background:none;border:none;
     color:var(--orange);font-size:40px;cursor:pointer;font-family:var(--serif);line-height:1;
     padding:10px;transition:opacity .15s;}
@@ -71,9 +78,9 @@
   .q-dots button.on{background:var(--orange);}
 
   /* Footer */
-  footer{padding:48px 24px 22px;}
-  .footer-top{display:flex;justify-content:space-between;align-items:flex-end;gap:40px;flex-wrap:wrap;}
-  .footer-cols{display:grid;grid-template-columns:46px repeat(4,1fr);gap:16px 34px;flex:1 1 560px;max-width:880px;}
+  footer{display:flex;flex-direction:column;padding:50px 24px 22px;min-height:440px;}
+  .footer-top{position:relative;flex:1 1 auto;}
+  .footer-cols{display:grid;grid-template-columns:46px repeat(4,1fr);gap:16px 34px;max-width:900px;}
   .socials{display:flex;flex-direction:column;gap:26px;border-right:1px solid var(--rule-strong);padding-right:6px;}
   .socials a{color:var(--black);display:block;transition:color .15s;}
   .socials a:hover{color:var(--orange);}
@@ -83,24 +90,31 @@
   .col li{margin-bottom:9px;}
   .col a{font-family:var(--ui);font-weight:300;font-size:15px;color:#222;text-decoration:none;}
   .col a:hover{color:var(--orange);text-decoration:underline;}
-  .stair{display:flex;flex-direction:column;align-items:flex-end;flex:0 0 auto;}
-  .row-stairs{display:flex;}
-  .sq{width:42px;height:42px;background:var(--accent);}
-  .cta{font-family:var(--pixel);font-size:21px;color:#fff;background:var(--orange);
-    text-decoration:none;height:44px;padding:0 22px;display:flex;align-items:center;gap:10px;transition:filter .15s;}
-  .cta:hover{filter:brightness(1.08);}
+  .stair{position:absolute;right:0;bottom:0;width:340px;height:184px;}
+  .stair .cta,.stair .sq{position:absolute;}
+  .sq{width:46px;height:46px;background:var(--accent);}
+  .cta{font-family:var(--pixel);font-size:22px;color:#fff;background:var(--accent);
+    text-decoration:none;height:46px;padding:0 24px;display:flex;align-items:center;gap:12px;white-space:nowrap;transition:filter .15s;}
+  .cta:hover{filter:brightness(1.07);}
   .cta .arrow{font-family:var(--ui);font-size:17px;}
+  .cta-top{top:0;right:0;}
+  .sq1{top:46px;right:104px;}
+  .sq2{top:92px;right:150px;}
+  .cta-bot{top:138px;right:150px;}
   .copyright{font-family:var(--ui);font-weight:500;font-size:14px;color:#444;
-    border-top:1px solid var(--rule);margin-top:30px;padding-top:16px;}
+    border-top:1px solid var(--rule);margin-top:20px;padding-top:16px;}
 
   @media(max-width:600px){
     .topbar{height:70px;}.get-started{font-size:18px;padding:0 22px;}
     .article{padding:46px 20px 60px;}
     .quotes{padding:50px 46px;}
     .q-prev{left:6px;}.q-next{right:6px;}.q-btn{font-size:30px;}
+    .q-side{display:none;}
     .footer-cols{grid-template-columns:1fr 1fr;}
     .socials{flex-direction:row;border-right:none;border-bottom:1px solid var(--rule-strong);padding-bottom:14px;grid-column:1/-1;}
-    .stair{position:static;align-items:flex-start;margin-top:40px;}
+    footer{min-height:0;}
+    .stair{position:static;width:auto;height:auto;display:flex;flex-direction:column;align-items:flex-start;margin-top:34px;}
+    .stair .cta,.stair .sq{position:static;}
     .tick{display:none;}
   }
 </style>
@@ -135,6 +149,8 @@
   </section>
 
   <section class="quotes">
+    <div class="q-side left"><blockquote id="ql-text"></blockquote><p class="who"><span id="ql-who"></span><span class="org" id="ql-org"></span></p></div>
+    <div class="q-side right"><blockquote id="qr-text"></blockquote><p class="who"><span id="qr-who"></span><span class="org" id="qr-org"></span></p></div>
     <button class="q-btn q-prev" aria-label="Previous quote">&#8249;</button>
     <button class="q-btn q-next" aria-label="Next quote">&#8250;</button>
     <div class="quote">
@@ -159,9 +175,10 @@
       <div class="col"><h4>Support</h4><ul><li><a href="#">Book a demo</a></li></ul></div>
     </div>
     <div class="stair">
-      <a href="index.html" class="cta">how we work <span class="arrow">&#8599;</span></a>
-      <div class="row-stairs"><span class="sq"></span><span class="sq"></span></div>
-      <a href="index.html" class="cta">start hiring <span class="arrow">&#8599;</span></a>
+      <a href="index.html" class="cta cta-top">how we work <span class="arrow">&#8599;</span></a>
+      <span class="sq sq1"></span>
+      <span class="sq sq2"></span>
+      <a href="index.html" class="cta cta-bot">start hiring <span class="arrow">&#8599;</span></a>
     </div>
     </div>
     <p class="copyright">© 2026 superhyre. All rights reserved.</p>
@@ -175,15 +192,20 @@
     {t:"I noticed that the dynamic range between what an average person could accomplish and what the best person could accomplish was 50 or 100 to 1. Given that, you're well advised to go after the cream of the cream.",who:"Steve Jobs",org:"Apple"},
     {t:"The most important thing you can do in the early stages of a startup is hire great people.",who:"Paul Graham",org:"Y Combinator"}
   ];
-  var i=0;
+  var i=0,n=quotes.length;
   var t=document.getElementById('q-text'),w=document.getElementById('q-who'),
       o=document.getElementById('q-org'),dots=document.getElementById('q-dots');
+  var lt=document.getElementById('ql-text'),lw=document.getElementById('ql-who'),lo=document.getElementById('ql-org');
+  var rt=document.getElementById('qr-text'),rw=document.getElementById('qr-who'),ro=document.getElementById('qr-org');
   quotes.forEach(function(_,idx){
     var b=document.createElement('button');b.setAttribute('aria-label','Quote '+(idx+1));
     b.addEventListener('click',function(){i=idx;render();});dots.appendChild(b);
   });
   function render(){
-    var q=quotes[i];t.textContent='“'+q.t+'”';w.textContent=q.who;o.textContent=q.org;
+    var q=quotes[i],p=quotes[(i-1+n)%n],nx=quotes[(i+1)%n];
+    t.textContent='“'+q.t+'”';w.textContent=q.who;o.textContent=q.org;
+    lt.textContent='“'+p.t+'”';lw.textContent=p.who;lo.textContent=p.org;
+    rt.textContent='“'+nx.t+'”';rw.textContent=nx.who;ro.textContent=nx.org;
     Array.prototype.forEach.call(dots.children,function(d,idx){d.className=idx===i?'on':'';});
   }
   document.querySelector('.q-prev').addEventListener('click',function(){i=(i-1+quotes.length)%quotes.length;render();});
