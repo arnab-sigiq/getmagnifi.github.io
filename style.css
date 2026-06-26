@@ -92,7 +92,7 @@ a{color:inherit;}
 .features{position:relative;background:#fff;border-top:1px solid var(--rule-strong);}
 .features__sticky{
   position:sticky;top:0;height:100vh;overflow:hidden;
-  display:flex;align-items:center;border-bottom:1px solid var(--rule-strong);
+  display:flex;align-items:flex-start;padding-top:7vh;border-bottom:1px solid var(--rule-strong);
 }
 .features__track{display:flex;gap:30px;padding:0 56px;will-change:transform;align-items:stretch;}
 .card{
