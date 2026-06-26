@@ -146,8 +146,8 @@
 
   <header class="topbar">
     <a class="logo" href="index.html" aria-label="SuperHyre home">
-      <img class="logo-img" src="assets/logo.png" alt="SuperHyre"
-           onerror="this.style.display='none';this.nextElementSibling.style.display='block'">
+      <img class="logo-img" src="assets/logo.svg" alt="SuperHyre"
+           onerror="if(this.dataset.tried){this.style.display='none';this.nextElementSibling.style.display='block';}else{this.dataset.tried=1;this.src='assets/logo.png';}">
       <svg style="display:none" viewBox="0 0 41 69" xmlns="http://www.w3.org/2000/svg" fill="var(--orange)">
         <rect x="0" y="0" width="13" height="13"/><rect x="14" y="0" width="13" height="13"/><rect x="28" y="0" width="13" height="13"/>
         <rect x="0" y="14" width="13" height="13"/>
