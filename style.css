@@ -102,7 +102,7 @@ a{color:inherit;}
 .card .media{flex:0 0 56%;background:#fff;border-bottom:1px solid var(--accent);overflow:hidden;display:flex;align-items:center;justify-content:center;}
 .card .media img{width:100%;height:100%;object-fit:contain;object-position:center;display:block;}
 .card-body{padding:22px 26px 26px;display:flex;flex-direction:column;gap:12px;flex:1 1 auto;}
-.card-title{font-family:var(--pixel);color:var(--accent);font-size:29px;line-height:1.12;text-align:left;text-indent:1.8em;}
+.card-title{font-family:var(--pixel);color:var(--accent);font-size:29px;line-height:1.12;text-align:left;text-indent:0;}
 .card-text{font-size:19px;line-height:1.45;color:#1a1a1a;}
 .scroll-hint{
   position:absolute;bottom:22px;left:50%;transform:translateX(-50%);
@@ -114,8 +114,8 @@ a{color:inherit;}
 /* ---------------- Article (talent) ---------------- */
 .article{position:relative;padding:70px 24px 80px;}
 .article-inner{max-width:680px;margin:0 auto;}
-.title{font-family:var(--serif);color:var(--accent);font-size:clamp(46px,7vw,76px);line-height:1.04;margin-bottom:40px;}
-.article-inner p{font-size:20px;line-height:1.6;text-align:justify;margin-bottom:22px;color:#1a1a1a;}
+.title{font-family:var(--pixel);color:var(--accent);font-size:clamp(44px,6.4vw,70px);line-height:1.1;margin-bottom:40px;text-align:left;}
+.article-inner p{font-size:20px;line-height:1.6;text-align:left;margin-bottom:22px;color:#1a1a1a;}
 .article-inner p.tight{margin-bottom:8px;}
 .article-inner p.lead-out{font-style:italic;color:var(--accent);font-size:22px;text-align:left;}
 
