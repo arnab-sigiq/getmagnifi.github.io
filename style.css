@@ -59,7 +59,7 @@ a{color:inherit;}
 .hero{position:relative;padding:12px 22px 20px;overflow:hidden;}
 .hero-stage{
   position:relative;container-type:inline-size;
-  width:100%;max-width:1231px;margin:0 auto;aspect-ratio:1231 / 770;
+  width:100%;max-width:1231px;margin:0 auto;aspect-ratio:1231 / 830;
 }
 .wordmark{position:absolute;top:1%;left:50%;transform:translateX(-50%);width:95%;height:auto;display:block;z-index:2;}
 .hands{position:absolute;top:-5%;left:0;width:100%;height:auto;pointer-events:none;z-index:0;}
