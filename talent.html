@@ -17,7 +17,7 @@
     <a class="logo" href="index.html" aria-label="SuperHyre home">
       <img class="logo-img" src="assets/logo.svg" alt="SuperHyre"
            onerror="if(this.dataset.tried){this.style.display='none';this.nextElementSibling.style.display='block';}else{this.dataset.tried=1;this.src='assets/logo.png';}">
-      <svg style="display:none" viewBox="0 0 31 62" xmlns="http://www.w3.org/2000/svg" fill="#4D7457">
+      <svg style="display:none" viewBox="0 0 31 62" xmlns="http://www.w3.org/2000/svg" fill="#EA5A1E">
         <rect x="15.5" y="0" width="15.5" height="15.5"/><rect x="0" y="15.5" width="15.5" height="15.5"/>
         <rect x="15.5" y="31" width="15.5" height="15.5"/><rect x="0" y="46.5" width="15.5" height="15.5"/>
       </svg>
@@ -61,9 +61,7 @@
           <a href="#" aria-label="Email"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2" y="4" width="20" height="16" rx="1.5"/><path d="M3 6l9 7 9-7"/></svg></a>
         </div>
         <div class="col"><h4>Resources</h4><ul><li><a href="#">Blog</a></li><li><a href="#">Case Studies</a></li><li><a href="#">Affiliates</a></li><li><a href="#">FAQ</a></li></ul></div>
-        <div class="col"><h4>Company</h4><ul><li><a href="talent.html">About</a></li><li><a href="#">Careers</a></li><li><a href="#">Contact us</a></li></ul></div>
-        <div class="col"><h4>Legal</h4><ul><li><a href="#">Privacy Policy</a></li><li><a href="#">Terms of Service</a></li></ul></div>
-        <div class="col"><h4>Support</h4><ul><li><a href="#">Book a demo</a></li></ul></div>
+        <div class="col"><h4>Company</h4><ul><li><a href="talent.html">About</a></li><li><a href="#">Careers</a></li><li><a href="#" class="contact-link">Contact us</a></li></ul></div>
       </div>
       <div class="stair">
         <a href="index.html" class="cta cta-top">how we work <span class="arrow">&#8599;</span></a>
@@ -76,6 +74,20 @@
   </footer>
 
 </div>
+
+<div class="modal-overlay" id="contactModal" hidden>
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="contactTitle">
+    <button class="modal-close" type="button" aria-label="Close">&times;</button>
+    <h3 class="modal-title" id="contactTitle">Let's talk</h3>
+    <p class="modal-text">Tell us who you're hiring for. We'll come back with a shortlist &mdash; not a stack of resumes.</p>
+    <a class="modal-wa" href="https://wa.me/917676228319?text=Hi%20SuperHyre%2C%20I%27d%20like%20to%20talk%20about%20hiring." target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.47 14.38c-.29-.15-1.7-.84-1.96-.93-.26-.1-.45-.15-.64.15-.19.29-.74.93-.9 1.12-.17.19-.33.22-.62.07-.29-.15-1.22-.45-2.32-1.43-.86-.77-1.44-1.71-1.6-2-.17-.29-.02-.45.13-.6.13-.13.29-.33.44-.5.15-.17.19-.29.29-.48.1-.19.05-.36-.02-.5-.07-.15-.64-1.55-.88-2.12-.23-.56-.47-.48-.64-.49l-.55-.01c-.19 0-.5.07-.76.36-.26.29-1 .98-1 2.38s1.02 2.76 1.17 2.95c.15.19 2.02 3.08 4.9 4.32.68.29 1.22.47 1.63.6.69.22 1.31.19 1.8.12.55-.08 1.7-.69 1.94-1.37.24-.67.24-1.24.17-1.37-.07-.12-.26-.19-.55-.34zM12.05 21.5h-.01a9.4 9.4 0 01-4.8-1.32l-.34-.2-3.57.94.95-3.48-.22-.36a9.4 9.4 0 01-1.44-5.01c0-5.2 4.23-9.43 9.44-9.43 2.52 0 4.89.98 6.67 2.77a9.36 9.36 0 012.76 6.67c0 5.2-4.23 9.43-9.44 9.43zm8.03-17.46A11.31 11.31 0 0012.05.7C5.79.7.7 5.79.7 12.04c0 1.99.52 3.94 1.51 5.66L.6 23.4l5.83-1.53a11.3 11.3 0 005.62 1.43h.01c6.26 0 11.35-5.09 11.35-11.34 0-3.03-1.18-5.88-3.33-8.02z"/></svg>
+      Chat on WhatsApp
+    </a>
+    <p class="modal-num">or call &middot; text <a href="tel:+917676228319">+91 76762 28319</a></p>
+  </div>
+</div>
+<script src="contact.js"></script>
 <script src="talent.js"></script>
 </body>
 </html>
