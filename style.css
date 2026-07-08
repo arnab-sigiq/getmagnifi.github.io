@@ -152,7 +152,7 @@ footer{display:flex;flex-direction:column;padding:56px 24px 24px;min-height:560p
 .col li{margin-bottom:9px;}
 .col a{font-family:var(--ui);font-weight:300;font-size:15px;color:#222;text-decoration:none;}
 .col a:hover{color:var(--accent);text-decoration:underline;}
-.stair{position:absolute;right:0;bottom:0;display:grid;grid-template-columns:repeat(2,220px);grid-template-rows:repeat(4,84px);}
+.stair{position:absolute;right:0;bottom:0;display:grid;grid-template-columns:76px 208px 76px;grid-template-rows:repeat(5,76px);}
 .sq{background:var(--accent);}
 .cta{
   font-family:var(--pixel);font-size:23px;color:#fff;background:var(--accent);text-decoration:none;
@@ -160,10 +160,11 @@ footer{display:flex;flex-direction:column;padding:56px 24px 24px;min-height:560p
 }
 .cta:hover{filter:brightness(1.07);}
 .cta .arrow{font-family:var(--ui);font-size:19px;}
-.cta-top{grid-column:2;grid-row:1;}
-.sq1{grid-column:1;grid-row:2;}
-.sq2{grid-column:2;grid-row:3;}
-.cta-bot{grid-column:1;grid-row:4;}
+.cta-top{grid-column:1/4;grid-row:1;}
+.sq-tl{grid-column:1;grid-row:2;}
+.sq-mid{grid-column:1/4;grid-row:3;}
+.sq-br{grid-column:3;grid-row:4;}
+.cta-bot{grid-column:1/4;grid-row:5;}
 .copyright{font-family:var(--ui);font-weight:500;font-size:14px;color:#444;border-top:1px solid var(--rule);margin-top:20px;padding-top:16px;}
 
 /* ---------------- Contact modal ---------------- */
